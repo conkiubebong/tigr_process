@@ -28,7 +28,7 @@ main()
 - `proc_env_merge_unix(base, cmd)`: names compared exactly and sorted by name, as Rust does for `execve`.
 - `proc_env_split(entry)` gives `[name, value]`; `proc_env_key_order(a, b)` compares Windows names.
 
-The `env_set`, `env_remove` and `env_clear` calls apply in order. The caller's own environment is never modified.
+The `env_set`, `env_remove` and `env_clear` calls apply in order. The caller's own environment is never modified. `proc_spawn` refuses a NUL in an environment name or value (`nul byte found in provided data`), as Rust does; in v0.3.0 and earlier, on Windows, the text after a NUL became another variable of the child.
 
 ## Program look-up
 

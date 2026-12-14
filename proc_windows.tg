@@ -540,6 +540,10 @@ def proc_spawn(cmd: ProcCommand) -> ProcChild:
     for a in cmd.args:
         if proc_has_nul(a):
             return _fail("nul byte found in provided data")
+    # a NUL ends an entry of the environment block, so what follows it would be another variable
+    for s in cmd.env_name + cmd.env_value:
+        if proc_has_nul(s):
+            return _fail("nul byte found in provided data")
     look: ProcLook = proc_find_program(cmd.program, path_value, False)
     if look.status != LOOK_OK:
         if look.status == LOOK_DOT:

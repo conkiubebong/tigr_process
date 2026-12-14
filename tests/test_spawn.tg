@@ -280,6 +280,16 @@ def test_errors() -> None:
     t.ok("fine again after errors", r.success())
 
 
+def test_env_nul() -> None:
+    """A NUL ends an entry of the environment block: what follows it would become another variable."""
+    for bad in [["TIGR_A", "a" + chr(0) + "TIGR_ADDED=1"], ["TIGR_B" + chr(0) + "TIGR_ADDED", "1"]]:
+        c: ProcCommand = ProcCommand("cmd.exe").arg("/c").arg("set").arg("TIGR_")
+        c.env_set(bad[0], bad[1])
+        r: ProcResult = proc_run(c)
+        t.ok("nul in the environment is refused", not r.started)
+        t.eq_str("nul in the environment error", r.error, "nul byte found in provided data")
+
+
 def test_path_lookup() -> None:
     c: ProcCommand = ProcCommand("cmd")
     c.args = ["/c", "exit", "3"]
@@ -360,6 +370,7 @@ def main() -> None:
     test_timeout_and_tree()
     test_pump_two()
     test_errors()
+    test_env_nul()
     test_path_lookup()
     test_lookup_like_go(a[base + 1], a[base + 2])
     t.finish()

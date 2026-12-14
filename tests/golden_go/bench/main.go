@@ -1,4 +1,4 @@
-// bench: the three numbers of tests/linux/test_adapter.tg for Go's os/exec (for the README table)
+// bench: the three numbers of tests/linux/test_adapter.tg for Go's os/exec (for the table in process/docs/testing.md)
 package main
 
 import (

@@ -16,7 +16,7 @@
 #     `filepath.Clean`, `SplitList`, environment de-duplication;
 #   * the `which` and `wait-timeout` crates for the lookup and wait
 #     semantics (their ideas; no code is copied).
-# See LICENSE-UPSTREAM and the README ("Origin").
+# See process/LICENSE-UPSTREAM and process/docs/origin.md.
 
 # ------------------------------------------------------------------ command
 

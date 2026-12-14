@@ -1,4 +1,4 @@
-// bench: the three numbers of tests/linux/test_adapter.tg for Rust's std::process (for the README table)
+// bench: the three numbers of tests/linux/test_adapter.tg for Rust's std::process (for the table in process/docs/testing.md)
 use std::process::{Command, Stdio};
 use std::time::Instant;
 

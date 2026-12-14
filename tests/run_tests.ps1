@@ -2,7 +2,7 @@
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 [-Daomai <daomai.exe>] [-Rust] [-Go] [-Record]
 #
-#   1. snapshot parsers:   tests\process_probe.tg (tests\test_proc_stat.tg needs captures made on Linux, see README)
+#   1. snapshot parsers:   tests\process_probe.tg (tests\test_proc_stat.tg needs captures made on Linux, see process/docs/testing.md)
 #   2. sans-IO core:       tests\test_command.tg (quoting, environment, look-up, output bound)
 #   3. spawn adapter:      tests\test_spawn.tg (real child processes: the helper program)
 #   3b. with -Linux (WSL): the core tests as a Linux build, then tests\linux\run_linux.ps1 (the Linux adapter,

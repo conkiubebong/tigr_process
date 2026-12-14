@@ -90,7 +90,7 @@ Write-Host '== golden comparison (linux-x64 in WSL)'
 Build (Join-Path $PSScriptRoot 'golden_runner.tg') (Join-Path $work 'golden_runner_linux')
 $tigr = Invoke-Wsl "$envi '$wroot/work/golden_runner_linux' '$cases'"
 $tigrFork = Invoke-Wsl "$envi DMV_USE_FORK=1 '$wroot/work/golden_runner_linux' '$cases'"
-# Go copies the working directory into $PWD for the child; Rust and Tigr do not (documented in the README).
+# Go copies the working directory into $PWD for the child; Rust and Tigr do not (documented in process/docs/testing.md).
 $goOnly = @('cwd-relative-program')
 $failed += Compare-Golden 'Tigr (posix_spawn) vs Rust std::process' $tigr (Join-Path $golden 'rust.txt') @()
 $failed += Compare-Golden 'Tigr (fork path)  vs Rust std::process' $tigrFork (Join-Path $golden 'rust.txt') @()

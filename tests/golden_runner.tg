@@ -1,4 +1,4 @@
-# tests/golden_runner.tg - runs tests/cases.txt with tigr-process and prints one
+# tests/golden_runner.tg - runs tests/cases.txt with tigr_process and prints one
 # line per case. tests/golden_go/main.go and tests/golden_rust/src/main.rs do the
 # same with Go's os/exec and Rust's std::process; run_tests.ps1 compares the
 # three outputs.

@@ -1,4 +1,4 @@
-# tests/linux/golden_runner.tg - runs tests/linux/cases.txt with tigr-process (Linux adapter) and
+# tests/linux/golden_runner.tg - runs tests/linux/cases.txt with tigr_process (Linux adapter) and
 # prints one line per case. tests/golden_go/linux/main.go and tests/golden_rust/src/bin/golden_linux.rs
 # do the same with Go's os/exec and Rust's std::process; tests/linux/run_linux.ps1 compares the
 # three outputs.

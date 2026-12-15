@@ -11,7 +11,7 @@ The module follows Go's small surface and Rust's careful Windows rules, and keep
 
 ## Differences from Go and Rust (on purpose)
 
-| | Go | Rust | tigr-process |
+| | Go | Rust | tigr_process |
 |---|---|---|---|
 | program name in the command line | as given, quoted if it has a space | always quoted | always quoted (Rust) |
 | search for the program | PATH, PATHEXT, cwd first with `ErrDot` | child PATH, app dir, system dirs, `.exe` only | Go's |

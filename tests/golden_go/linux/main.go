@@ -1,4 +1,4 @@
-// Golden driver for tigr-process on Linux: runs tests/linux/cases.txt with Go's os/exec and
+// Golden driver for tigr_process on Linux: runs tests/linux/cases.txt with Go's os/exec and
 // prints one line per case in the format of tests/linux/golden_runner.tg.
 //
 //	GOOS=linux go build -o golden_go_linux ./linux

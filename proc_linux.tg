@@ -2,7 +2,7 @@
 #
 # The Linux adapter for proc_command.tg's sans-IO core, with the API of proc_windows.tg
 # (proc_run, proc_spawn, ProcChild.pump / wait / kill / result). Linux x86-64, built with
-# `daomai build --target linux-x64`; it needs the module tigr-posix (libc through the FFI).
+# `daomai build --target linux-x64`; it needs the module tigr_posix (libc through the FFI).
 #
 #   from proc_command import ProcCommand, ProcResult
 #   from proc_linux import proc_run
@@ -11,7 +11,7 @@
 #
 # What it does (the design follows Go os/exec and Rust std::process):
 #   * no shell: the program is found like Go's LookPath does (PATH, a hit only in the current
-#     directory is refused) and started with fork + execve (tigr-posix `posix_spawn_process`);
+#     directory is refused) and started with fork + execve (tigr_posix `posix_spawn_process`);
 #     an exec failure comes back through a close-on-exec pipe, so `r.started` is False and
 #     `r.os_error` / `r.error` say why, exactly as Rust's `spawn()` returns Err;
 #   * argv[0] is the program name as given (Go's Cmd.Args[0], Rust's arg0);
@@ -46,12 +46,12 @@ from proc_command import ProcCommand, ProcResult, ProcBuffer, ProcLook, ProcLook
 
 # ------------------------------------------------------------------- environment
 
-# 1 = start children with the fork path of tigr-posix instead of posix_spawn (see proc_use_fork)
+# 1 = start children with the fork path of tigr_posix instead of posix_spawn (see proc_use_fork)
 _FORK: list[int] = [0]
 
 def proc_use_fork(on: bool) -> None:
     """Choose how children are started: False (the default) uses libc posix_spawn, True the fork
-    path of tigr-posix. Both give the same results; the fork path copies the page tables of the
+    path of tigr_posix. Both give the same results; the fork path copies the page tables of the
     caller (slower for a big heap) and exists for tests and for systems whose libc lacks
     posix_spawn_file_actions_addchdir_np."""
     if on:

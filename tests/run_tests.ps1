@@ -1,4 +1,4 @@
-# Builds and runs every test of tigr-process (Windows x64).
+# Builds and runs every test of tigr_process (Windows x64).
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 [-Daomai <daomai.exe>] [-Rust] [-Go] [-Record]
 #
@@ -6,18 +6,18 @@
 #   2. sans-IO core:       tests\test_command.tg (quoting, environment, look-up, output bound)
 #   3. spawn adapter:      tests\test_spawn.tg (real child processes: the helper program)
 #   3b. with -Linux (WSL): the core tests as a Linux build, then tests\linux\run_linux.ps1 (the Linux adapter,
-#      which needs the module tigr-posix: -Posix <folder>)
-#   4. golden comparison:  the same tests\cases.txt run by tigr-process, and by Go os/exec and Rust
+#      which needs the module tigr_posix: -Posix <folder>)
+#   4. golden comparison:  the same tests\cases.txt run by tigr_process, and by Go os/exec and Rust
 #                          std::process (+ wait-timeout), outputs compared line by line. The recorded
 #                          outputs are in tests\golden\; -Go / -Rust run the real Go / Rust drivers
 #                          again and check they still produce the recorded files; -Record rewrites them.
 # The parent environment of every run is fixed, so the outputs do not depend on the machine.
 param(
-    [string]$Daomai = 'e:\github\Tigr\work\release\v0.2.4\payload\daomai.exe',
+    [string]$Daomai = $(if ($env:DAOMAI) { $env:DAOMAI } else { 'daomai' }),
     [switch]$Rust,
     [switch]$Go,
     [switch]$Linux,
-    [string]$Posix = $(if ($env:TIGR_POSIX) { $env:TIGR_POSIX } else { 'E:\github\tigr-posix' }),
+    [string]$Posix = $(if ($env:TIGR_POSIX) { $env:TIGR_POSIX } else { 'E:\github\tigr_posix' }),
     [switch]$Record
 )
 $ErrorActionPreference = 'Stop'
@@ -120,7 +120,7 @@ if ($Linux) {
     $o = wsl -d Debian -- bash -c "cd '$wslRoot' && ./work/test_command_linux tests/golden/vectors.txt"
     $o | ForEach-Object { Write-Host $_ }
     if ($o -notmatch ': passed=\d+ failed=0') { Write-Host 'linux test_command did not pass'; $failed++ }
-    # the Linux adapter: golden comparison with Go and Rust, look-up, process trees (needs tigr-posix: -Posix)
+    # the Linux adapter: golden comparison with Go and Rust, look-up, process trees (needs tigr_posix: -Posix)
     Write-Host '== Linux adapter (tests\linux\run_linux.ps1)'
     & (Join-Path $PSScriptRoot 'linux\run_linux.ps1') -Daomai $Daomai -Posix $Posix
     if ($LASTEXITCODE -ne 0) { $failed++ }

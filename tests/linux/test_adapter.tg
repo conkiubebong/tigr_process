@@ -1,5 +1,5 @@
 # tests/linux/test_adapter.tg - the Linux adapter against real children (sh, sleep, cat, ...).
-# Linux x86-64 build only:  daomai build tests/linux/test_adapter.tg --target=linux-x64 --path . --path tests --path <tigr-posix>
+# Linux x86-64 build only:  daomai build tests/linux/test_adapter.tg --target=linux-x64 --path . --path tests --path <tigr_posix>
 # What the golden comparison with Go and Rust cannot show: process trees, groups, signals,
 # descriptors, concurrency, limits, timing, performance.
 from testkit import T

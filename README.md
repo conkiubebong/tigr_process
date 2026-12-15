@@ -1,14 +1,14 @@
-# tigr-process
+# tigr_process
 
 Start a program and collect what it prints, on Windows and on Linux, following the argument, environment and `PATH` rules of Rust `std::process` and Go `os/exec`. Also lists Windows processes and parses process snapshot text. Verified on Windows x64 and Linux x64.
 
 ## Install
 
 ```
-daomai install tigr-process
+daomai install tigr_process
 ```
 
-`proc_linux` also needs [tigr-posix](https://github.com/conkiubebong/tigr-posix), which the published versions in `update.json` do not pull in; add it with `--path <tigr-posix folder>`. Windows programs never load it.
+`proc_linux` also needs [tigr_posix](https://github.com/conkiubebong/tigr_posix), which the published versions in `update.json` do not pull in; add it with `--path <tigr_posix folder>`. Windows programs never load it.
 
 ## Quick start
 

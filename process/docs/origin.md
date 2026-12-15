@@ -15,7 +15,7 @@ The upstream licence texts are in [LICENSE-UPSTREAM](../LICENSE-UPSTREAM).
 ## Changes
 
 - No breaking changes.
-- 0.3.0 adds the import `proc_linux` (and its use of tigr-posix) and, in `proc_command`, `ProcResult.signal`, `core_dumped`, `os_error`, `unix` (defaults 0, False, 0, False, so a Windows `status_text()` is unchanged), `proc_signal_name`, `proc_env_merge_unix` and `ProcBuffer.add_ints`. The `proc_win_list` import lists Windows processes.
+- 0.3.0 adds the import `proc_linux` (and its use of tigr_posix) and, in `proc_command`, `ProcResult.signal`, `core_dumped`, `os_error`, `unix` (defaults 0, False, 0, False, so a Windows `status_text()` is unchanged), `proc_signal_name`, `proc_env_merge_unix` and `ProcBuffer.add_ints`. The `proc_win_list` import lists Windows processes.
 - 0.2.0 added `proc_command` and `proc_windows`; `process` is unchanged since 0.1.3.
 
 ## Consumers

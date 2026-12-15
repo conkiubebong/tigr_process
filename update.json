@@ -1,5 +1,5 @@
 {
-  "name": "tigr-process",
+  "name": "tigr_process",
   "description": "Start programs on Windows and Linux with Rust and Go exact argument handling, environment, PATH look-up, bounded output, timeouts and process-tree kill (sans-IO core plus Windows and Linux adapters), and parse process and host snapshots.",
   "latest": "v0.3.0",
   "versions": {

@@ -1,4 +1,4 @@
-// Golden driver for tigr-process: runs tests/cases.txt with Go's os/exec and
+// Golden driver for tigr_process: runs tests/cases.txt with Go's os/exec and
 // prints one line per case in the format of tests/golden_runner.tg.
 //
 //	go run . <helper.exe> <cases.txt>

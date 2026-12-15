@@ -1,4 +1,4 @@
-// Golden driver for tigr-process on Linux: runs tests/linux/cases.txt with Rust's std::process
+// Golden driver for tigr_process on Linux: runs tests/linux/cases.txt with Rust's std::process
 // (and the wait-timeout crate for the timeouts) and prints one line per case in the format of
 // tests/linux/golden_runner.tg.
 //

@@ -1,4 +1,4 @@
-# tigr-process documentation
+# tigr_process documentation
 
 Using the module:
 

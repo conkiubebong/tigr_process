@@ -1059,7 +1059,7 @@ class ProcBuffer:
         self.dropped += n - take
 
     def add_ints(self, chunk: list[int], n: int) -> None:
-        """Like add, for a chunk held as ints (what tigr-posix reads)."""
+        """Like add, for a chunk held as ints (what tigr_posix reads)."""
         self.total += n
         room: int = self.max - len(self.data)
         if room < 0:

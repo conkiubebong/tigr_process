@@ -3,7 +3,7 @@
 ## Run the tests
 
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 [-Daomai <daomai.exe>] [-Linux] [-Posix <tigr-posix folder>] [-Go] [-Rust] [-Record]
+powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 [-Daomai <daomai.exe>] [-Linux] [-Posix <tigr_posix folder>] [-Go] [-Rust] [-Record]
 ```
 
 | Part | Checks |
@@ -31,7 +31,7 @@ Figures recorded on the development PC when the adapters were written; they depe
 
 Linux (WSL2; `tests/linux/test_adapter.tg`, `tests/golden_go/bench`, `tests/golden_rust/src/bin/bench_linux.rs`):
 
-| | tigr-process | Go `os/exec` | Rust `std::process` |
+| | tigr_process | Go `os/exec` | Rust `std::process` |
 |---|---|---|---|
 | spawn + wait of `/bin/true` | 1.4 to 1.6 ms | 1.1 ms | 1.4 ms |
 | capture 20 MB of output | 200 ms (100 MB/s) | 91 ms | 40 ms |

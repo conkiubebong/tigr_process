@@ -1,9 +1,9 @@
-# Linux half of the tigr-process tests (a Windows host with WSL; on Linux run the same steps by hand):
+# Linux half of the tigr_process tests (a Windows host with WSL; on Linux run the same steps by hand):
 #
-#   powershell -NoProfile -ExecutionPolicy Bypass -File tests\linux\run_linux.ps1 -Daomai <daomai.exe> -Posix <tigr-posix folder> [-Go] [-Rust] [-Record]
+#   powershell -NoProfile -ExecutionPolicy Bypass -File tests\linux\run_linux.ps1 -Daomai <daomai.exe> -Posix <tigr_posix folder> [-Go] [-Rust] [-Record]
 #
 #   1. tests/test_unix_core.tg      sans-IO Unix core (environment block, status text), as a linux-x64 build
-#   2. tests/linux/golden_runner.tg the 90 cases of tests/linux/cases.txt through tigr-process (libc posix_spawn path
+#   2. tests/linux/golden_runner.tg the 90 cases of tests/linux/cases.txt through tigr_process (libc posix_spawn path
 #                                   and, again, the fork path), compared line by line with the recorded output of
 #                                   Rust std::process (golden/rust.txt) and Go os/exec (golden/go.txt)
 #   3. tests/linux/lookup_runner.tg proc_find_program against Go's exec.LookPath on a fixture (absolute and relative PATH)
@@ -13,7 +13,7 @@
 # depend on the machine. Rust is built for x86_64-unknown-linux-musl with rust-lld (no C linker needed).
 param(
     [string]$Daomai = $(if ($env:DAOMAI) { $env:DAOMAI } else { 'daomai' }),
-    [string]$Posix = $(if ($env:TIGR_POSIX) { $env:TIGR_POSIX } else { 'E:\github\tigr-posix' }),
+    [string]$Posix = $(if ($env:TIGR_POSIX) { $env:TIGR_POSIX } else { 'E:\github\tigr_posix' }),
     [string]$Distro = 'Debian',
     [switch]$Go, [switch]$Rust, [switch]$Record
 )

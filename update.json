@@ -1,6 +1,10 @@
 {
   "name": "tigr_process",
   "description": "Start programs on Windows and Linux with Rust and Go exact argument handling, environment, PATH look-up, bounded output, timeouts and process-tree kill (sans-IO core plus Windows and Linux adapters), and parse process and host snapshots.",
+  "summary": "Start programs on Windows and Linux with Rust/Go argument, environment and PATH rules, bounded output, timeouts and tree kill; parses process snapshots.",
+  "domain": "system-os",
+  "use_when": "Use it to run external programs and capture output; Linux adapter also needs tigr_posix on the path.",
+  "keywords": ["process", "spawn", "exec", "subprocess", "command", "timeout", "kill", "os/exec", "std::process"],
   "latest": "v0.4.0",
   "versions": {
     "v0.1.3": {

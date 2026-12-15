@@ -1,7 +1,7 @@
 {
   "name": "tigr_process",
   "description": "Start programs on Windows and Linux with Rust and Go exact argument handling, environment, PATH look-up, bounded output, timeouts and process-tree kill (sans-IO core plus Windows and Linux adapters), and parse process and host snapshots.",
-  "latest": "v0.3.0",
+  "latest": "v0.4.0",
   "versions": {
     "v0.1.3": {
       "url": "https://github.com/conkiubebong/tigr-process/releases/download/v0.1.3/tigr-process-v0.1.3.zip",
@@ -20,6 +20,14 @@
       "sha256": "448753bbd0f69ac863b0118cf65e6a92ba1aa241e6d14c217f2174afd72507b3",
       "date": "2026-12-12",
       "dependencies": {}
+    },
+    "v0.4.0": {
+      "url": "https://github.com/conkiubebong/tigr_process/releases/download/v0.4.0/tigr_process-v0.4.0.zip",
+      "sha256": "013afa2fc58949af2dc95f10fa22c8a66c1844046a0b51fdfe70b60d83de3ba8",
+      "date": "2026-12-15",
+      "dependencies": {
+        "tigr_posix": "v0.1.0"
+      }
     }
   },
   "imports": [
@@ -30,7 +38,6 @@
     "proc_win_list"
   ],
   "verified_targets": [
-    "windows-x64",
-    "linux-x64"
+    "windows-x64"
   ]
 }

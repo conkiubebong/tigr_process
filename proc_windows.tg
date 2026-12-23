@@ -81,7 +81,7 @@ def DeleteFileW(path: list[u16]) -> i32:
 
 
 @extern("C", dll="kernel32.dll")
-def GetFileAttributesW(name: int) -> u32:
+def GetFileAttributesW(name: list[u16]) -> u32:
     pass
 
 
@@ -106,7 +106,7 @@ def GetCurrentProcessId() -> u32:
 
 
 @extern("C", dll="kernel32.dll")
-def GetEnvironmentVariableW(name: int, buf: int, size: u32) -> u32:
+def GetEnvironmentVariableW(name: list[u16], buf: list[u16], size: u32) -> u32:
     pass
 
 
@@ -200,38 +200,26 @@ def proc_os_error_text(code: int) -> str:
     return text + " (os error " + str(code) + ")"
 
 
-def _proc_wide_block(text: str) -> int:
-    units: list[u16] = text.encode_utf16z()
-    ptr: int = mem.alloc(len(units) * 2)
-    for i in range(len(units)):
-        mem.write_u16(ptr + i * 2, int(units[i]))
-    return ptr
-
-
 def proc_getenv(name: str) -> str:
     """The caller's environment variable, "" when unset."""
-    key: int = _proc_wide_block(name)
-    buf: int = mem.alloc(32768 * 2)
-    n: int = int(GetEnvironmentVariableW(key, buf, u32(32768)))
-    mem.free(key)
+    wide: list[u16] = name.encode_utf16z()
+    buf: list[u16] = []
+    buf.resize(32768)
+    n: int = int(GetEnvironmentVariableW(wide, buf, u32(32768)))
     if n <= 0 or n >= 32768:
-        mem.free(buf)
         return ""
-    value: list[u16] = []
-    value.resize(n)
-    for i in range(n):
-        value[i] = u16(mem.read_u16(buf + i * 2))
-    mem.free(buf)
-    return value.decode_utf16(n)
+    return buf.decode_utf16(n)
 
 
 def proc_env_is_set(name: str) -> bool:
-    key: int = _proc_wide_block(name)
-    SetLastError(u32(0))
-    n: int = int(GetEnvironmentVariableW(key, 0, u32(0)))
-    code: int = int(GetLastError())
-    mem.free(key)
-    return n > 0 or code != 203
+    wide: list[u16] = name.encode_utf16z()
+    buf: list[u16] = []
+    buf.resize(4)
+    SetLastError(u32(0))  # an empty value returns 0 and leaves the last error untouched
+    n: int = int(GetEnvironmentVariableW(wide, buf, u32(4)))
+    if n > 0:
+        return True
+    return int(GetLastError()) != 203
 
 
 def proc_parent_env() -> list[str]:
@@ -270,9 +258,8 @@ def proc_full_path(path: str) -> str:
 
 def proc_is_file(path: str) -> bool:
     """A file (not a directory) exists at `path`; links are not followed."""
-    wide: int = _proc_wide_block(path)
+    wide: list[u16] = path.encode_utf16z()
     a: int = int(GetFileAttributesW(wide))
-    mem.free(wide)
     if a == 4294967295:
         return False
     return (a & 16) == 0

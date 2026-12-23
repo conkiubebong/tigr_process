@@ -4,8 +4,18 @@
   "summary": "Start programs on Windows and Linux with Rust/Go argument, environment and PATH rules, bounded output, timeouts and tree kill; parses process snapshots.",
   "domain": "system-os",
   "use_when": "Use it to run external programs and capture output; Linux adapter also needs tigr_posix on the path.",
-  "keywords": ["process", "spawn", "exec", "subprocess", "command", "timeout", "kill", "os/exec", "std::process"],
-  "latest": "v0.4.0",
+  "keywords": [
+    "process",
+    "spawn",
+    "exec",
+    "subprocess",
+    "command",
+    "timeout",
+    "kill",
+    "os/exec",
+    "std::process"
+  ],
+  "latest": "v0.4.1",
   "versions": {
     "v0.1.3": {
       "url": "https://github.com/conkiubebong/tigr-process/releases/download/v0.1.3/tigr-process-v0.1.3.zip",
@@ -29,6 +39,14 @@
       "url": "https://github.com/conkiubebong/tigr_process/releases/download/v0.4.0/tigr_process-v0.4.0.zip",
       "sha256": "013afa2fc58949af2dc95f10fa22c8a66c1844046a0b51fdfe70b60d83de3ba8",
       "date": "2026-12-15",
+      "dependencies": {
+        "tigr_posix": "v0.1.0"
+      }
+    },
+    "v0.4.1": {
+      "url": "https://github.com/conkiubebong/tigr_process/releases/download/v0.4.1/tigr_process-v0.4.1.zip",
+      "sha256": "940f343d3d866a0056eaa41d81dbca4880e9c1fe6e399ef4c30752007adef0d6",
+      "date": "2026-12-23",
       "dependencies": {
         "tigr_posix": "v0.1.0"
       }

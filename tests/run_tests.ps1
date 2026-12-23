@@ -174,7 +174,10 @@ if ($Go) {
 
 function Compare-Golden([string]$what, [string[]]$got, [string]$file, [string[]]$skipMarks) {
     $want = Get-Content $file -Encoding UTF8
-    $gotMap = @{}; foreach ($l in $got) { $gotMap[($l -split ':')[0]] = $l }
+    # The recorded runs had this TEMP; children get the host's TEMP, so put the recorded value back before comparing.
+    $hex = { param([string]$text) -join ([Text.Encoding]::UTF8.GetBytes($text) | ForEach-Object { $_.ToString('x2') }) }
+    $hostTemp = & $hex $env:TEMP; $recordedTemp = & $hex 'C:\Users\Admin\AppData\Local\Temp'
+    $gotMap = @{}; foreach ($l in $got) { $gotMap[($l -split ':')[0]] = $l.Replace("3d$hostTemp\n", "3d$recordedTemp\n") }
     $bad = 0
     foreach ($w in $want) {
         $name = ($w -split ':')[0]
